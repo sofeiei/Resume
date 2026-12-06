@@ -34,6 +34,9 @@ function Icon({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <main>
+      {/* ---------- ชื่อ (อยู่บนสุด) ---------- */}
+      <h1 className="name">Muhammadsofron Yama</h1>
+
       {/* ---------- ส่วนบน: รูป + ข้อมูลติดต่อ ---------- */}
       <section className="hero">
         {hasImage("/images/profile.png") ? (
@@ -82,9 +85,6 @@ export default function Home() {
           </dl>
         </div>
       </section>
-
-      {/* ---------- ชื่อ (อยู่ใต้เส้นคั่น) ---------- */}
-      <h1 className="name">Muhammadsofron Yama</h1>
 
       {/* ---------- ส่วนล่าง: รูปงานเรียงลงมา ---------- */}
       <section className="works">
