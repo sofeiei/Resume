@@ -34,7 +34,7 @@ function Icon({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <main>
-      {/* ---------- ส่วนบน: รูป ชื่อ ข้อมูลติดต่อ ---------- */}
+      {/* ---------- ส่วนบน: รูป + ข้อมูลติดต่อ ---------- */}
       <section className="hero">
         {hasImage("/images/profile.png") ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -44,8 +44,6 @@ export default function Home() {
         )}
 
         <div className="hero-text">
-          <h1>Muhammadsofron Yama</h1>
-
           <dl className="contact">
             <div>
               <dt aria-label="Phone">
@@ -70,7 +68,7 @@ export default function Home() {
                   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </Icon>
               </dt>
-              <dd>LINE ID @sofron_yama</dd>
+              <dd>ID @sofron_yama</dd>
             </div>
             <div>
               <dt aria-label="Address">
@@ -84,6 +82,9 @@ export default function Home() {
           </dl>
         </div>
       </section>
+
+      {/* ---------- ชื่อ (อยู่ใต้เส้นคั่น) ---------- */}
+      <h1 className="name">Muhammadsofron Yama</h1>
 
       {/* ---------- ส่วนล่าง: รูปงานเรียงลงมา ---------- */}
       <section className="works">
