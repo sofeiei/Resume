@@ -38,8 +38,8 @@ export default function Home() {
               <dd>forget.zoph90@gmail.com</dd>
             </div>
             <div>
-              <dt>LINE</dt>
-              <dd>0926505729</dd>
+              <dt>LINE ID</dt>
+              <dd>@sofron_yama</dd>
             </div>
           </dl>
         </div>
