@@ -1,0 +1,213 @@
+:root {
+  --bg: #14110f;
+  --panel: #1d1916;
+  --text: #f3ece4;
+  --muted: #a39a90;
+  --accent: #e8a35c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 32px 0 36px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid #2d2823;
+}
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 1.1rem;
+}
+
+.contact {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
+}
+
+.contact dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.contact dd {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- works ---------- */
+.works {
+  display: grid;
+  gap: 80px;
+}
+
+.shot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px dashed #3a332c;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+
+.num {
+  color: var(--accent);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  display: inline;
+}
+
+.role {
+  color: var(--accent);
+  display: inline;
+  margin-left: 12px;
+}
+
+.points {
+  color: var(--muted);
+  margin-top: 12px;
+  max-width: 62ch;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.points li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 20px 0 24px;
+    margin-bottom: 40px;
+  }
+
+  .portrait {
+    max-width: none;
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 10px 12px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+  }
+
+  .contact dt {
+    font-size: 0.65rem;
+  }
+
+  .works {
+    gap: 56px;
+  }
+
+  .meta {
+    gap: 16px;
+  }
+}
