@@ -41,10 +41,6 @@ export default function Home() {
               <dt>LINE</dt>
               <dd>0926505729</dd>
             </div>
-            <div>
-              <dt>Based in</dt>
-              <dd>Phuket, Thailand</dd>
-            </div>
           </dl>
         </div>
       </section>
