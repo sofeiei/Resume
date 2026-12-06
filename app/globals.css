@@ -20,6 +20,34 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* พื้นหลัง: แสงเรืองหลายชั้น */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 5% -10%, rgba(232, 163, 92, 0.2), transparent 60%),
+    radial-gradient(50rem 40rem at 105% 35%, rgba(130, 100, 220, 0.14), transparent 60%),
+    radial-gradient(45rem 35rem at 0% 105%, rgba(232, 163, 92, 0.12), transparent 60%);
+}
+
+/* พื้นหลัง: ลายตารางบางๆ จางหายไปด้านล่าง */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -52,6 +80,7 @@ main {
   object-fit: cover;
   border-radius: 10px;
   display: block;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .eyebrow {
@@ -84,17 +113,19 @@ h1 {
 
 .contact div {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 14px;
+  align-items: center;
+  column-gap: 12px;
 }
 
 .contact dt {
-  color: var(--muted);
-  font-size: 0.65rem;
-  min-width: 64px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  color: var(--accent);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
 }
 
 .contact dd {
@@ -114,6 +145,7 @@ h1 {
   object-fit: cover;
   border-radius: 14px;
   display: block;
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .empty {
@@ -207,9 +239,9 @@ h2 {
     column-gap: 10px;
   }
 
-  .contact dt {
-    font-size: 0.65rem;
-    min-width: 44px;
+  .icon {
+    width: 16px;
+    height: 16px;
   }
 
   .contact dd {
