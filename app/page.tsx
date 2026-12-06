@@ -103,7 +103,7 @@ export default function Home() {
           <div className="meta">
             <div>
               <h2>The Coffee Club</h2>
-              <p className="role">Server</p>
+              <p className="role">Service Staff</p>
               <ul className="points">
                 <li>Took orders and served customers accurately during busy periods.</li>
                 <li>Maintained cleanliness and hygiene standards in the service area.</li>
