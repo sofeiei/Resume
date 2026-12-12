@@ -71,7 +71,7 @@ export default function Home() {
                   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </Icon>
               </dt>
-              <dd><a href="https://line.me/ti/p/rekQru8PdC" target="_blank" rel="noopener noreferrer">LINE</a></dd>
+              <dd><a href="https://line.me/ti/p/rekQru8PdC" target="_blank" rel="noopener noreferrer">Click add LINE</a></dd>
             </div>
             <div>
               <dt aria-label="Address">
