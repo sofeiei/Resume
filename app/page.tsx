@@ -71,7 +71,7 @@ export default function Home() {
                   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </Icon>
               </dt>
-              <dd>ID @sofron_yama</dd>
+              <dd>LINE ID @sofron_yama</dd>
             </div>
             <div>
               <dt aria-label="Address">
