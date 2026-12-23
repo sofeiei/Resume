@@ -38,11 +38,11 @@ export default function Home() {
               <dd>forget.zoph90@gmail.com</dd>
             </div>
             <div>
-              <dt>LINE</dt>
+              <dt>LINE @</dt>
               <dd>0926505729</dd>
             </div>
             <div>
-              <dt>Based in</dt>
+              <dt>Location</dt>
               <dd>Phuket, Thailand</dd>
             </div>
           </dl>
@@ -56,7 +56,7 @@ export default function Home() {
           <Shot src="/images/edc.jpg" alt="Box Office Staff at EDC" label="EDC" />
           <div className="meta">
             <div>
-              <h2>EDC</h2>
+              <h2>EDC JAN 2026</h2>
               <p className="role">Box Office Staff</p>
               <ul className="points">
                 <li>Sold tickets and exchanged tickets for wristbands at the box office.</li>
@@ -103,7 +103,7 @@ export default function Home() {
           <div className="meta">
             <div>
               <h2>The Coffee Club</h2>
-              <p className="role">Server</p>
+              <p className="role">Service Staff</p>
               <ul className="points">
                 <li>Took orders and served customers accurately during busy periods.</li>
                 <li>Maintained cleanliness and hygiene standards in the service area.</li>
@@ -121,6 +121,22 @@ export default function Home() {
               <p className="role">Service Staff</p>
               <ul className="points">
                 <li>Served guests, coordinated with kitchen staff, and handled requests politely.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        {/* งานที่ 6 */}
+        <article className="work">
+          <Shot src="/images/edc-xiaomi.jpg" alt="Xiaomi Booth Staff at EDC, December 2026" label="Xiaomi at EDC" />
+          <div className="meta">
+            <div>
+              <h2>EDC DEC 2026</h2>
+              <p className="role">Xiaomi Booth Staff</p>
+              <ul className="points">
+                <li>Welcomed visitors to the Xiaomi booth.</li>
+                <li>Invited visitors to take pictures at the photo booth.</li>
+                <li>Looked after the booth and supported the team during crowded periods.</li>
               </ul>
             </div>
           </div>

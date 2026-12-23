@@ -1,9 +1,10 @@
 :root {
-  --bg: #14110f;
-  --panel: #1d1916;
-  --text: #f3ece4;
-  --muted: #a39a90;
-  --accent: #e8a35c;
+  --bg: #120c09;
+  --panel: #1f1510;
+  --text: #f8ede0;
+  --muted: #b3a08e;
+  --accent: #f0a04b;
+  --grad: linear-gradient(120deg, #ffd479 0%, #ee8a36 52%, #c9452f 100%);
 }
 
 * {
@@ -18,6 +19,19 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* พื้นหลังไล่สี ส้มน้ำตาล → ดำ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(240 160 75 / 0.18), transparent 70%),
+    radial-gradient(60% 50% at 100% 25%, rgb(201 69 47 / 0.18), transparent 70%),
+    linear-gradient(160deg, #4a2312 0%, #2a160d 38%, #120c09 72%, #0a0605 100%);
 }
 
 a {
@@ -44,7 +58,8 @@ main {
   align-items: center;
   padding: 32px 0 36px;
   margin-bottom: 56px;
-  border-bottom: 1px solid #2d2823;
+  border-bottom: 1px solid #33241a;
+  border-image: linear-gradient(90deg, #f0a04b, rgb(201 69 47 / 0.5), transparent) 1;
 }
 
 .portrait {
@@ -53,6 +68,8 @@ main {
   object-fit: cover;
   border-radius: 10px;
   display: block;
+  padding: 2px;
+  background: var(--grad);
 }
 
 .eyebrow {
@@ -65,9 +82,20 @@ main {
 
 h1 {
   font-size: clamp(1.8rem, 4vw, 3rem);
-  line-height: 1.02;
+  line-height: 1.25; /* กันสระบนและวรรณยุกต์ไทยโดนตัด */
+  padding-top: 0.05em;
   font-weight: 800;
   letter-spacing: -0.02em;
+  width: fit-content;
+}
+
+/* ไล่สีตัวอักษร: ชื่อ และเลขผลงาน */
+h1,
+.num {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tagline {
@@ -98,7 +126,9 @@ h1 {
 /* ---------- works ---------- */
 .works {
   display: grid;
-  gap: 80px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 32px;
+  align-items: start;
 }
 
 .shot {
@@ -112,8 +142,8 @@ h1 {
 .empty {
   display: grid;
   place-items: center;
-  background: var(--panel);
-  border: 1px dashed #3a332c;
+  background: linear-gradient(135deg, #2b1a0f, var(--panel) 50%, #2a120e);
+  border: 1px dashed #463122;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -127,7 +157,6 @@ h1 {
 }
 
 .num {
-  color: var(--accent);
   font-size: 2.2rem;
   font-weight: 800;
   line-height: 1;
@@ -168,7 +197,7 @@ h2 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--grad);
 }
 
 @media (max-width: 760px) {
@@ -187,7 +216,7 @@ h2 {
 
   h1 {
     font-size: 1.3rem;
-    line-height: 1.15;
+    line-height: 1.3;
   }
 
   .contact {
@@ -204,10 +233,40 @@ h2 {
   }
 
   .works {
+    grid-template-columns: minmax(0, 1fr);
     gap: 56px;
   }
 
   .meta {
     gap: 16px;
+  }
+}
+
+/* ---------- ใบไม้ร่วง ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* เปลี่ยนเป็น 10 ถ้าอยากให้ใบไม้ร่วงทับรูปและตัวหนังสือ */
+  pointer-events: none;
+  background-image:
+    /* url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27450%27%20height%3D%27450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%271%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffc53a%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23f26a12%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b52a08%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%27translate%2870%2080%29%20rotate%2830%29%20scale%281.3%29%27%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M0-22L4-13L9-16L8-6L17-11L16-5L22-3L14%203L17%2010L8%208L1%2011L-1%2011L-8%208L-17%2010L-14%203L-22-3L-16-5L-17-11L-8-6L-9-16L-4-13Z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%238a1f06%27%20stroke-width%3D%27.9%27%20d%3D%27M0%2022V-17M0%208L17-7M0%208L-17-7M0%208L12%207M0%208L-12%207%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28300%20300%29%20rotate%28-50%29%20scale%281.2%29%27%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M0-22L4-16L7-16L8-11L12-9L11-5L14-1L11%202L12%206L8%207L6%2011L0%2013L-6%2011L-8%207L-12%206L-11%202L-14-1L-11-5L-12-9L-8-11L-7-16L-4-16Z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%238a1f06%27%20stroke-width%3D%27.9%27%20d%3D%27M0%2022V-18M0%206L10-4M0%206L-10-4M0-4L8-12M0-4L-8-12%27/%3E%3C/g%3E%3C/svg%3E"), */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%271%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffc53a%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23f26a12%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b52a08%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%27translate%28220%2070%29%20rotate%28115%29%20scale%280.85%29%27%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M0-22L4-16L7-16L8-11L12-9L11-5L14-1L11%202L12%206L8%207L6%2011L0%2013L-6%2011L-8%207L-12%206L-11%202L-14-1L-11-5L-12-9L-8-11L-7-16L-4-16Z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%238a1f06%27%20stroke-width%3D%27.9%27%20d%3D%27M0%2022V-18M0%206L10-4M0%206L-10-4M0-4L8-12M0-4L-8-12%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2890%20220%29%20rotate%28-25%29%20scale%280.85%29%27%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M0-22L4-13L9-16L8-6L17-11L16-5L22-3L14%203L17%2010L8%208L1%2011L-1%2011L-8%208L-17%2010L-14%203L-22-3L-16-5L-17-11L-8-6L-9-16L-4-13Z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%238a1f06%27%20stroke-width%3D%27.9%27%20d%3D%27M0%2022V-17M0%208L17-7M0%208L-17-7M0%208L12%207M0%208L-12%207%27/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27200%27%20height%3D%27200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%271%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffc53a%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23f26a12%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b52a08%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%27translate%28150%2050%29%20rotate%28-120%29%20scale%280.5%29%27%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M0-22L4-13L9-16L8-6L17-11L16-5L22-3L14%203L17%2010L8%208L1%2011L-1%2011L-8%208L-17%2010L-14%203L-22-3L-16-5L-17-11L-8-6L-9-16L-4-13Z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%238a1f06%27%20stroke-width%3D%27.9%27%20d%3D%27M0%2022V-17M0%208L17-7M0%208L-17-7M0%208L12%207M0%208L-12%207%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2850%20140%29%20rotate%2865%29%20scale%280.5%29%27%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M0-22L4-16L7-16L8-11L12-9L11-5L14-1L11%202L12%206L8%207L6%2011L0%2013L-6%2011L-8%207L-12%206L-11%202L-14-1L-11-5L-12-9L-8-11L-7-16L-4-16Z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%238a1f06%27%20stroke-width%3D%27.9%27%20d%3D%27M0%2022V-18M0%206L10-4M0%206L-10-4M0-4L8-12M0-4L-8-12%27/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 450px 450px, 300px 300px, 200px 200px;
+  animation: fall 20s linear infinite;
+}
+
+/* ระยะเลื่อนต้องหารด้วยขนาดลายลงตัว จะได้วนต่อเนื่องไม่กระตุก */
+@keyframes fall {
+  to {
+    background-position: 450px 900px, -600px 600px, 400px 400px;
+  }
+}
+
+/* ปิดการเคลื่อนไหวสำหรับคนที่ตั้งค่าลดแอนิเมชันไว้ */
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
   }
 }
