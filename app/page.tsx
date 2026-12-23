@@ -31,7 +31,7 @@ export default function Home() {
           <dl className="contact">
             <div>
               <dt>Phone</dt>
-              <dd>+66 92 650 5729</dd>
+              <dd>+66 926505729</dd>
             </div>
             <div>
               <dt>Email</dt>
